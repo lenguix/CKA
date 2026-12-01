@@ -4,6 +4,11 @@ openssl genrsa -out admintest.key 2048
 ## Solicitar firma de certificado
 openssl req -new -key admintest.key -out admintest.csr -subj "/CN=admintest"
 
+## crear manifiesto de CertificateSigningRequest con el .csr codificado
+- cat admintest.csr | base64 | tr -d "\n"
+- agregar resultado codificado en spec.request del manifiesto
+- k apply -f csr.yaml
+
 ## ver solicitudes de firmas
 kubectl get csr
 
