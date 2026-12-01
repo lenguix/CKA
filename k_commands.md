@@ -22,9 +22,9 @@ para que haga match. Con esta label en el nodo, no significa que otros pods (sin
 # forma imperativa de crear un hpa
 k autoscale deployment test-dp --cpu=75% --memory=80% --min=1 --max=3
 
-## Day 24
-- crear role
-k create role pod-reader --verb=get,list,watch  --resource=pods --resource=deployments --dry-run="client" -o yaml > role.yaml
+# Day 24
+## crear role
+- k create role pod-reader --verb=get,list,watch  --resource=pods --resource=deployments --dry-run="client" -o yaml > role.yaml
 
-- role binding
-kubectl create rolebinding read-pods --role=pod-reader --user=admintest --dry-run="client" -o yaml > rolebinding.yaml
+## role binding
+- kubectl create rolebinding read-pods --role=pod-reader --user=admintest --dry-run="client" -o yaml > rolebinding.yaml
