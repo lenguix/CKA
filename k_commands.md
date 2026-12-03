@@ -28,3 +28,11 @@ k autoscale deployment test-dp --cpu=75% --memory=80% --min=1 --max=3
 
 ## role binding
 - kubectl create rolebinding read-pods --role=pod-reader --user=admintest --dry-run="client" -o yaml > rolebinding.yaml
+
+
+# RBAC
+### Lista de todos los recursos a nivel de namespace
+kubectl api-resources --namespaced=true
+
+### Lista de todos los recursos a nivel de cluster
+kubectl api-resources --namespaced=false

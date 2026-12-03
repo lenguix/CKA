@@ -12,5 +12,5 @@ spec:
   dnsPolicy: ClusterFirst
   restartPolicy: Always
   nodeSelector:
-    gpu: "false"
+    disktype: "ssd"
 status: {}
